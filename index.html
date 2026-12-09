@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>V.E.C.T.O.R. — ESS Lab Hub</title>
+<meta name="claude:search" content="V.E.C.T.O.R. is a dark green lab reference hub for an Environmental Stress Screen lab. It shows vibration tables and thermal chambers status, calibration dates, program weights, work centers, torque values, a run weight calculator and a manual morning report. Similar to a Jarvis style dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#040b07;--pn:#08150d;--ln:#14452a;--g:#45e07e;--g2:#2a9a58;--tx:#d8f5e3;--am:#f0a020;--rd:#ff5a5a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 ui-monospace,Menlo,Consolas,monospace}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.logo{font:800 22px/1 system-ui,sans-serif;letter-spacing:.18em;background:linear-gradient(100deg,var(--g2) 0%,var(--g2) 35%,#d4ffe4 50%,var(--g2) 65%,var(--g2) 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:roll 3.6s linear infinite}
+@keyframes roll{to{background-position:-300% 0}}@media(prefers-reduced-motion:reduce){.logo{animation:none;color:var(--g)}}
+.tag{border:1px solid var(--am);color:var(--am);padding:2px 8px;font-size:11px;letter-spacing:.1em}
+#clock{margin-left:auto;color:var(--g2)}
+nav{display:flex;gap:4px;padding:8px 16px;border-bottom:1px solid var(--ln);overflow-x:auto}
+nav a{color:var(--g2);padding:6px 14px;text-decoration:none;border:1px solid transparent;letter-spacing:.08em;white-space:nowrap}
+nav a.on{color:var(--g);border-color:var(--g2);background:#0c2415}
+main{padding:16px;max-width:1200px;margin:auto}
+h1{font:700 32px system-ui,sans-serif;margin:8px 0}h1 b{color:var(--g)}h2{font-size:12px;letter-spacing:.16em;color:var(--g2);margin:0 0 10px}
+.pn{background:var(--pn);border:1px solid var(--ln);padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:1.3fr 1.2fr 1.6fr 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--ln)}
+.pill{border:1px solid var(--g2);color:var(--g);background:none;padding:2px 8px;font:inherit;font-size:11px;cursor:pointer;text-transform:uppercase}
+.pill.running{color:#000;background:var(--g)}.pill.down{color:var(--rd);border-color:var(--rd)}.pill.pending{color:var(--am);border-color:var(--am);cursor:default}
+input,select,textarea,button{font:inherit;color:var(--tx);background:#06120b;border:1px solid var(--ln);padding:6px 8px;max-width:100%}
+input:focus,select:focus{outline:1px solid var(--g)}button.b{cursor:pointer;color:var(--g);border-color:var(--g2)}
+.sm{font-size:12px;color:var(--g2)}.warn{background:#2a1c04;border:1px solid var(--am);color:var(--am);padding:10px 14px;margin-bottom:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}th{font-size:11px;letter-spacing:.1em;color:var(--g2);text-align:left;padding:6px}td{padding:6px;border-top:1px solid var(--ln)}td[contenteditable]:focus{outline:1px solid var(--g);background:#0c2415}
+.big{font:700 28px system-ui,sans-serif;color:var(--g)}.over{color:var(--rd)}
+.bar{height:8px;background:#0c2415;border:1px solid var(--ln)}.bar i{display:block;height:100%;background:var(--g)}
+.bar i.o{background:var(--rd)}.badge{font-size:10px;border:1px solid var(--g2);padding:0 5px;color:var(--g2)}
+pre{white-space:pre-wrap;margin:0}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fld{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.fld label{display:block;font-size:11px;color:var(--g2)}.fld select,.fld input{width:100%}
+body{background-image:radial-gradient(circle at 50% 0,#0b2a18 0,transparent 55%),repeating-linear-gradient(0deg,rgba(69,224,126,.04) 0 1px,transparent 1px 3px);transition:background-color .2s}
+.pn{position:relative}.pn::before,.pn::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--g);pointer-events:none}.pn::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.pn::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.ring{position:relative;width:170px;height:170px;flex:none}.ring{background:radial-gradient(circle,rgba(69,224,126,.2),transparent 65%)}.ring::before{content:none;display:none;background:linear-gradient(var(--g),var(--g)) left top/24px 2px,linear-gradient(var(--g),var(--g)) left top/2px 24px,linear-gradient(var(--g),var(--g)) right top/24px 2px,linear-gradient(var(--g),var(--g)) right top/2px 24px,linear-gradient(var(--g),var(--g)) left bottom/24px 2px,linear-gradient(var(--g),var(--g)) left bottom/2px 24px,linear-gradient(var(--g),var(--g)) right bottom/24px 2px,linear-gradient(var(--g),var(--g)) right bottom/2px 24px;background-repeat:no-repeat}.ring::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:linear-gradient(90deg,transparent,var(--g),transparent);box-shadow:0 0 10px var(--g);animation:scan 3.2s ease-in-out infinite alternate;pointer-events:none}@keyframes scan{from{top:14%}to{top:86%}}.rd{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.22em;color:var(--g2)}
+button:disabled{opacity:.5;cursor:not-allowed}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{opacity:.35}}
+body.alarm{--bg:#2a0505;--pn:#1a0707;--ln:#7a1a1a;--g:#ff5a5a;--g2:#d04040;--tx:#ffe0e0}
+body.alarm::after{content:"";position:fixed;inset:0;box-shadow:inset 0 0 140px 40px rgba(255,40,40,.6);pointer-events:none;animation:pulse .9s ease-in-out infinite alternate;z-index:50}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
+<header><span id="hl" style="position:relative;width:56px;height:56px"></span><span class="logo">V.E.C.T.O.R.</span><span class="sm">Vibration · Environmental Control · Testing · Operational Resources</span><span class="tag">FOR REFERENCE ONLY</span><span id="clock"></span></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const KEY='vector-ess-v1';
+const V=(g,p,pn,pw,fw,wc,t,u,f)=>({g,p,pn,pw,fw,wc,t,u,f});
+const D0={
+vib:[V('ECBE','REX','283800',37.4,11.1,'27','35 in-lb',1,null),V('ECBE','ESDP','283700',34.7,11.1,'21','35 in-lb',1,null),V('ECBE','JBOX','13716666',3.4,3.6,'16','10 in-lb',1,null),
+V('AQUILA','ANDURIL','300905',3.0,25.0,'FLX','8 in-lb ±0.8',8,2),V('AQUILA','TUNA','301105',4.0,28.8,'FLX','19 in-lb ±1.9',3,3),V('AQUILA','Z5/WHTSPK','301305',4.0,71.0,'FLX','13.8 in-lb ±1.3',8,2),V('AQUILA','Barracuda','299900',1.0,28.8,'FLX','',4,3),
+V('OTHER','SMPS','287700',4.3,22.2,'84','UUT to Housing 23 in-lb; Housing to Wedge 107 in-lb',3,1),V('OTHER','LEGACY','287700',1.4,26.2,'FLX','9.6 in-lb',6,1),V('OTHER','TGS','302100',1.0,37.4,'6','',11,2),V('OTHER','VIPER','',0.45,37.7,'FLX','',16,3),V('OTHER','MIC','292200',30.1,88.4,'39','',1,1),V('OTHER','ACHINCH','292800',1.6,21.3,'44','',4,1),V('OTHER','RAVEN','',3.5,1.5,'Not specified','',null,null)],
+th:[{p:'JBOX',pn:'13716666',wc:'16'},{p:'AQUILA',pn:'',wc:'FLX'},{p:'SMPS',pn:'287700',wc:'FLX'},{p:'TGS',pn:'302100',wc:'5'},{p:'VIPER H-FRAME',pn:'',wc:'FLX'},{p:'MIC',pn:'292200',wc:'39'},{p:'ACHINCH',pn:'292800',wc:'44'},{p:'RAVEN',pn:'',wc:'N/A'}],
+notes:['Perform thermal start scans prior to starting test.','TGS and Aquila can be run under either the TGS or Aquila profile.','TGS and Aquila can be run together.','Check ES documents for further questions.'],
+act:['ECBE','SMPS'],
+sys:[['Vibe Table 1','DISC0367','I537M/GT900M','SH1805121','PM','2027-10-01',2425],['Vibe Table 2','DISC0720','I537M/GT900M','SH2209310','PM','2027-10-01',2425],['Vibe Table 3','DISC0886','M748A/GT1200M','SH2409304','PM','2027-10-01',2646],['Vibe Table 4','','','','','','pending'],
+['Thermal Chamber 1','DISC0260','EGNX16-7.5NWL','','CAL','2027-04-14'],['Thermal Chamber 2','DISC0104','EGNZ12-7.5NWL','','CAL','2027-05-08'],['Thermal Chamber 4','DISC0718','EGNZ12-7.5NWL','','CAL','2027-04-14'],['Thermal Chamber 5','DISC0734','EGNX16-7.5NWL','','CAL','2027-04-14'],['Thermal Chamber 6','DISC0860','EGNX16-7.5NWL','','CAL','2027-10-19'],['Thermal Chamber 8','DISC1117','EGNX16-7.5NWL','','CAL','2027-10-19'],['Thermal Chamber 9','DISC1118','EGNX16-7.5NWL','','CAL','2027-10-19']].map(a=>({n:a[0],pin:a[1],m:a[2],sn:a[3],k:a[4],due:a[5],pay:a[6]||null,st:a[6]==='pending'?'pending':'available',ld:''})),
+runs:[]};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.vib)S=JSON.parse(JSON.stringify(D0));S.hw=S.hw||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CT=(d,o)=>new Intl.DateTimeFormat('en-US',Object.assign({timeZone:'America/Chicago'},o)).format(d);
+const ymd=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(d);
+const n1=x=>x==null?'—':(Math.round(x*100)/100).toString();
+const tabs=[['console','Console'],['runs','Runs'],['reference','Reference'],['hardware','Hardware'],['report','Report']];
+function logo3d(el,sz){if(!el||!window.THREE)return;const T=THREE,sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,9.5);
+const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(sz,sz);r.domElement.style.cssText='position:absolute;inset:0';el.appendChild(r.domElement);
+const sh=new T.Shape();[[-2.2,2],[-1.8,2.4],[-1,2.4],[0,-.4],[1,2.4],[1.8,2.4],[2.2,2],[.6,-2.4],[-.6,-2.4]].forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));sh.closePath();
+const g=new T.ExtrudeGeometry(sh,{depth:1,bevelEnabled:true,bevelThickness:.12,bevelSize:.1,bevelSegments:2});g.center();
+const grp=new T.Group();grp.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0x1f7a45,metalness:.5,roughness:.35,emissive:0x07301a})));grp.add(new T.LineSegments(new T.EdgesGeometry(g,30),new T.LineBasicMaterial({color:0xa8ffc8})));const gh=new T.LineSegments(new T.EdgesGeometry(g,30),new T.LineBasicMaterial({color:0x45e07e,transparent:true,opacity:.4}));const k=sz>100?.62:.9;grp.scale.setScalar(k);gh.scale.setScalar(k*1.2);sc.add(grp);sc.add(gh);
+sc.add(new T.AmbientLight(0x66ffaa,.55));const l1=new T.PointLight(0x45e07e,1.0);l1.position.set(4,4,6);sc.add(l1);const l2=new T.PointLight(0xffffff,.7);l2.position.set(-4,-2,5);sc.add(l2);
+let t=0;(function a(){if(!el.isConnected){r.dispose();g.dispose();return}t+=.012;grp.rotation.y=t;gh.rotation.y=-t*.6;grp.rotation.x=Math.sin(t*.6)*.12;r.render(sc,cam);requestAnimationFrame(a)})()}
+function tick(){const d=new Date();$('#clock').textContent=CT(d,{weekday:'short',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' CT';const g=$('#greet');if(g)g.firstChild.textContent=greet();}
+function greet(){const h=+CT(new Date(),{hour:'numeric',hour12:false});return(h<12?'Good morning, ':h<17?'Good afternoon, ':'Good evening, ')}
+setInterval(tick,1000);
+const daysTo=s=>Math.ceil((new Date(s+'T12:00:00')-new Date())/864e5);
+function srch(q){q=q.trim().toLowerCase();if(!q)return'';const m=a=>a.some(x=>String(x||'').toLowerCase().includes(q));let out=[],used=new Set();
+S.vib.forEach(r=>{if(m([r.p,r.pn,r.wc,r.g])){const th=S.th.filter(t=>(r.pn&&t.pn===r.pn)||t.p===r.p||t.p.split(' ')[0]===r.p);th.forEach(t=>used.add(t));
+out.push(`<div class="pn"><h2>${esc(r.p)} ${r.pn?'· '+esc(r.pn):''}</h2>Vibration — product ${n1(r.pw)} lb · fixture ${n1(r.fw)} lb · WC ${esc(r.wc)}<br>Units/fixture ${n1(r.u)} · fixtures/table ${n1(r.f)}<br>Torque: ${esc(r.t||'—')}${th.map(t=>`<br>Thermal — WC ${esc(t.wc)}`).join('')}</div>`)}});
+S.th.forEach(t=>{if(!used.has(t)&&m([t.p,t.pn,t.wc]))out.push(`<div class="pn"><h2>${esc(t.p)} ${t.pn?'· '+esc(t.pn):''}</h2>Thermal — WC ${esc(t.wc)}</div>`)});
+S.hw.forEach(h=>{if(m([h.p,h.pn,h.d]))out.push(`<div class="pn"><h2>HARDWARE ${esc(h.pn)}</h2>${esc(h.p)} · ${esc(h.d)} · ${esc(h.th)}</div>`)});
+S.sys.forEach(s=>{if(m([s.n,s.pin,s.m,s.sn]))out.push(`<div class="pn"><h2>${esc(s.n)}</h2>PIN ${esc(s.pin||'—')} · ${esc(s.m||'—')} · SN ${esc(s.sn||'—')}<br>${esc(s.st)} · ${s.k} ${esc(s.due||'—')}${s.pay?` · payload ${s.pay} lb`:''}</div>`)});
+return out.length?`<div class="res">${out.join('')}</div>`:'<div class="pn sm">No match.</div>'}
+const views={
+console(){const soon=S.sys.filter(s=>s.due&&daysTo(s.due)<=30);const run=S.sys.filter(s=>s.st==='running').length,dn=S.sys.filter(s=>s.st==='down').length;
+return `${soon.length?`<div class="warn">⚠ ${soon.map(s=>`${esc(s.n)} ${s.k} due ${s.due} (${daysTo(s.due)}d)`).join(' · ')}</div>`:''}
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div class="sm">CENTRAL TIME</div><h1 id="greet">${greet()}<b>ESS team.</b></h1><div class="sm">${S.sys.length} SYSTEMS · ${run} RUNNING · ${dn} DOWN</div></div><div id="h3" class="ring"><span class="rd">VCTR // ONLINE</span></div></div><br>
+<input id="q" placeholder="Search part number, program, work center, PIN…" style="width:100%;max-width:520px"><div id="sr" style="margin:12px 0">${srch('')}</div>
+<div class="grid"><div class="pn"><h2>SYSTEMS ACTIVITY — click status, type what is loaded</h2>${S.sys.map((s,i)=>`<div class="row"><div>${esc(s.n)}<div class="sm">${esc(s.pin||'—')} ${esc(s.m)}</div></div><div><button class="pill ${s.st}" data-i="${i}" ${s.st==='pending'?'disabled':''}>${s.st==='pending'?'pending install':s.st}</button></div><input data-l="${i}" value="${esc(s.ld)}" placeholder="nothing loaded"><div class="sm">${s.due?s.k+' '+s.due+' ('+daysTo(s.due)+'d)':'—'}</div></div>`).join('')}</div>
+<div>
+<div class="pn"><h2>CALIBRATION AND PM WATCH</h2>${soon.length?'Items due within 30 days — see banner.':'Nothing due within 30 days. Vibe tables: annual PM 10/01/2027.'}</div></div></div>`},
+runs(){const p=S.vib.filter(r=>r.u);return `<h2>TEST RUNS — pick program and quantity, weights fill in</h2><div class="pn"><div class="fld"><div><label>TEST</label><select id="rt"><option>Vibe</option><option>Thermal</option></select></div><div><label>PROGRAM</label><select id="rp">${p.map((r,i)=>`<option value="${S.vib.indexOf(r)}">${esc(r.p)} ${esc(r.pn)}</option>`).join('')}</select></div><div><label>UNITS</label><input id="rq" type="number" min="1" value="1"></div><div><label>VIBE TABLE</label><select id="rtb">${S.sys.filter(s=>s.pay).map(s=>`<option value="${s.pay}">${esc(s.n)} (${s.pay} lb)</option>`).join('')}</select></div></div><div class="fld"><div><label>NOTES (axis, profile, operator)</label><input id="rn"></div></div>
+<div id="calc"></div><button class="b" id="log">LOG RUN</button></div>
+<div class="pn"><h2>RUN LOG</h2><div class="tw"><table><tr><th>DATE (CT)</th><th>TEST</th><th>PROGRAM</th><th>UNITS</th><th>FIXTURES</th><th>PRODUCT LB</th><th>FIXTURE LB</th><th>TOTAL LB</th><th>NOTES</th><th></th></tr>${S.runs.slice().reverse().map(r=>`<tr><td>${r.d}</td><td>${r.t}</td><td>${esc(r.p)}</td><td>${r.q}</td><td>${r.fx}</td><td>${r.pw}</td><td>${r.fw}</td><td>${r.tot}</td><td>${esc(r.n)}</td><td><button data-del="${r.id}">✕</button></td></tr>`).join('')||'<tr><td colspan=10 class="sm">No runs logged.</td></tr>'}</table></div></div>`},
+reference(){const c=(i,k,v)=>`<td contenteditable data-i="${i}" data-k="${k}">${esc(v??'')}</td>`;
+return `<h2>POST VIBRATION DELIVERY — click any cell to edit (saved in this browser)</h2><input id="rf" placeholder="Filter by program, part number or work center" style="width:100%;max-width:420px;margin-bottom:10px"><div class="pn tw"><table id="rt1"><tr><th>GROUP</th><th>PROGRAM</th><th>PART NO.</th><th>PRODUCT LB</th><th>FIXTURE LB</th><th>WC</th><th>TORQUE (reference only)</th><th>UNITS/FIXTURE</th><th>FIXTURES/TABLE</th></tr>${S.vib.map((r,i)=>`<tr>${c(i,'g',r.g)}${c(i,'p',r.p)}${c(i,'pn',r.pn)}${c(i,'pw',r.pw)}${c(i,'fw',r.fw)}${c(i,'wc',r.wc)}${c(i,'t',r.t)}${c(i,'u',r.u)}${c(i,'f',r.f)}</tr>`).join('')}</table></div>
+<h2>POST THERMAL DELIVERY</h2><div class="grid"><div class="pn tw"><table id="rt2"><tr><th>PROGRAM</th><th>PART NO.</th><th>WORK CENTER</th></tr>${S.th.map((t,i)=>`<tr>${c(i,'tp',t.p)}${c(i,'tpn',t.pn)}${c(i,'twc',t.wc)}</tr>`).join('')}</table></div>
+<div><div class="pn"><h2>THERMAL OPERATING NOTES</h2>${S.notes.map((n,i)=>`<div>${i+1}. ${esc(n)}</div>`).join('')}</div></div></div><div class="sm">Torque values are reference only — verify against the build document. Blank = not provided.</div>`},
+hardware(){const c=(i,k,v)=>`<td contenteditable data-h="${i}" data-k="${k}">${esc(v)}</td>`;return `<h2>HARDWARE — part numbers per program (click a cell to edit)</h2><div class="pn"><div class="fld"><button class="b" id="hadd">+ ADD HARDWARE</button></div><div class="tw"><table><tr><th>PROGRAM</th><th>HARDWARE PART NO.</th><th>DESCRIPTION</th><th>THREAD / SIZE</th><th>NOTES</th><th></th></tr>${S.hw.map((h,i)=>`<tr>${c(i,'p',h.p)}${c(i,'pn',h.pn)}${c(i,'d',h.d)}${c(i,'th',h.th)}${c(i,'n',h.n)}<td><button data-hd="${i}">✕</button></td></tr>`).join('')||'<tr><td colspan=6 class="sm">No hardware added yet.</td></tr>'}</table></div></div>`},
+report(){const d=ymd(new Date(Date.now()-864e5));return `<h2>MORNING REPORT — due 8:10 AM CT daily (manual for now)</h2><div class="pn"><div class="fld"><div><label>REPORT DATE</label><input type="date" id="rd" value="${d}"></div></div><pre id="rtxt"></pre><br><button class="b" id="cp">COPY FOR MEETING</button> <span class="sm">Built from the Run log. Next 8:10 AM CT: <span id="nx"></span></span></div>`}};
+function repText(d){const r=S.runs.filter(x=>x.d===d),f=t=>{const a=r.filter(x=>x.t===t);return a.length?a.map(x=>`  - ${x.p}: ${x.q} units, ${x.fx} fixture(s), ${x.tot} lb total${x.n?' ('+x.n+')':''}`).join('\n'):'  - none logged'};return `ESS morning report — work of ${d}\nVIBE\n${f('Vibe')}\nTHERMAL\n${f('Thermal')}\nSYSTEMS: ${S.sys.filter(s=>s.st==='down').map(s=>s.n).join(', ')||'none down'}`}
+function calc(){const r=S.vib[+$('#rp').value],q=Math.max(1,+$('#rq').value||1),pay=+$('#rtb').value;if(!r)return;const fx=Math.ceil(q/r.u),pw=q*r.pw,fw=fx*r.fw,tot=pw+fw,tb=r.f?Math.ceil(fx/r.f):null,pc=Math.min(100,tot/pay*100);const cap=r.f?r.u*r.f:null,ov=$('#rt').value==='Vibe'&&((cap&&q>cap)||tot>pay);document.body.classList.toggle('alarm',ov);window.curOver=ov;$('#log').disabled=ov;$('#log').textContent=ov?'LOG BLOCKED — OVER LIMIT':'LOG RUN';window.cur={t:$('#rt').value,p:r.p,q,fx,pw:+pw.toFixed(1),fw:+fw.toFixed(1),tot:+tot.toFixed(1)};
+$('#calc').innerHTML=`<div class="fld"><div><label>FIXTURES NEEDED</label><div class="big">${fx}</div><span class="sm">${r.u}/fixture</span></div><div><label>PRODUCT WEIGHT</label><div class="big">${cur.pw} lb</div></div><div><label>FIXTURE WEIGHT</label><div class="big">${cur.fw} lb</div></div><div><label>TOTAL</label><div class="big ${tot>pay?'over':''}">${cur.tot} lb</div></div><div><label>TABLES (at once)</label><div class="big">${tb??'—'}</div><span class="sm">${r.f?r.f+' fixtures/table':'fixtures/table not set'}</span></div></div><div class="bar"><i class="${tot>pay?'o':''}" style="width:${pc}%"></i></div><div class="sm">${Math.round(tot/pay*100)}% of selected table payload limit${tot>pay?' — OVER LIMIT':''}</div>${ov?`<div class="warn" style="color:#fff;border-color:#ff5a5a;background:#5a0b0b">⛔ TOO MANY UNITS FOR ONE VIBE TABLE${cap?' — max '+cap+' units ('+r.u+'/fixture × '+r.f+' fixtures)':''}${tot>pay?' — over payload limit':''}</div>`:''}<br>`}
+let tab='console';
+function go(){tab=(location.hash.slice(1)||'console');if(!views[tab])tab='console';$('#nav').innerHTML=tabs.map(([k,l])=>`<a href="#${k}" class="${k===tab?'on':''}">${l.toUpperCase()}</a>`).join('');document.body.classList.remove('alarm');$('#app').innerHTML=views[tab]();wire();tick()}
+logo3d($('#hl'),56);
+function wire(){
+if(tab==='console'){$('#q').oninput=e=>$('#sr').innerHTML=srch(e.target.value);
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const s=S.sys[b.dataset.i];s.st={available:'running',running:'down',down:'available'}[s.st];save();go()});
+document.querySelectorAll('[data-l]').forEach(i=>i.onchange=()=>{S.sys[i.dataset.l].ld=i.value;save()});
+logo3d($('#h3'),170)}
+if(tab==='runs'){['rt','rp','rq','rtb'].forEach(id=>$('#'+id).oninput=calc);calc();$('#log').onclick=()=>{if(window.curOver)return;S.runs.push(Object.assign({id:Date.now(),d:ymd(new Date()),n:$('#rn').value},cur));save();go()};
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.runs=S.runs.filter(r=>r.id!=b.dataset.del);save();go()})}
+if(tab==='reference'){$('#rf').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#rt1 tr:not(:first-child)').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')};
+document.querySelectorAll('td[contenteditable]').forEach(td=>td.onblur=()=>{const i=+td.dataset.i,k=td.dataset.k,v=td.textContent.trim(),num=['pw','fw','u','f'];
+if(k[0]==='t'&&k.length>1&&k!=='t'){const m={tp:'p',tpn:'pn',twc:'wc'}[k];S.th[i][m]=v}else S.vib[i][k]=num.includes(k)?(v===''||isNaN(parseFloat(v))?null:parseFloat(v)):v;save()})}
+if(tab==='hardware'){$('#hadd').onclick=()=>{S.hw.push({p:'',pn:'',d:'',th:'',n:''});save();go()};document.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>{S.hw.splice(+b.dataset.hd,1);save();go()});document.querySelectorAll('td[data-h]').forEach(td=>td.onblur=()=>{S.hw[+td.dataset.h][td.dataset.k]=td.textContent.trim();save()})}
+if(tab==='report'){const u=()=>{$('#rtxt').textContent=repText($('#rd').value)};$('#rd').oninput=u;u();$('#cp').onclick=()=>{try{navigator.clipboard.writeText($('#rtxt').textContent)}catch(e){}};
+const nx=()=>{const n=new Date(),p=CT(n,{hour:'numeric',minute:'numeric',hour12:false}).split(':');$('#nx').textContent=(+p[0]*60+ +p[1]<490?'today':'tomorrow')+' 8:10 AM CT'};nx()}}
+addEventListener('hashchange',go);go();
+</script></body></html>
